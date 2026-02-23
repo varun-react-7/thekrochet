@@ -1,0 +1,35 @@
+<div class="cart-float" (click)="uiService.toggleCart()">
+  🛒 Cart (<span>{{ cartService.cart().length }}</span>)
+</div>
+
+<div id="cartModal" class="modal" [class.active]="uiService.isCartOpen()">
+  <div class="modal-box">
+    @if (!showShipping) {
+        <h3>Your Cart</h3>
+        <div id="cartItems">
+            @for (item of cartService.cart(); track $index) {
+                <div class="cart-item">
+                    <span>{{ item.name }}</span>
+                    <span>₹{{ item.price }} <b class="remove-btn" (click)="cartService.removeItem($index)">✖</b></span>
+                </div>
+            } @empty {
+                <p style="text-align:center;opacity:0.6;">Cart is empty</p>
+            }
+        </div>
+        <div class="cart-total">Total ₹{{ cartService.getTotal() }}</div>
+        <div class="modal-actions">
+          <button class="btn-cancel" (click)="uiService.toggleCart()">Close</button>
+          <button class="btn-primary" (click)="continueToStore()" [disabled]="cartService.cart().length === 0">Continue</button>
+        </div>
+    } @else {
+        <h3>Shipping Details</h3>
+        <input [(ngModel)]="shippingDetails.name" placeholder="Full Name">
+        <input [(ngModel)]="shippingDetails.insta" placeholder="Instagram Username (@user)">
+        <textarea [(ngModel)]="shippingDetails.address" rows="3" placeholder="Full Delivery Address"></textarea>
+        <div class="modal-actions">
+          <button class="btn-cancel" (click)="showShipping = false">Back</button>
+          <button class="btn-primary" (click)="placeOrder()">Place Order (₹{{ cartService.getTotal() }})</button>
+        </div>
+    }
+  </div>
+</div>

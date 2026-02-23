@@ -1,0 +1,47 @@
+header{
+  text-align:center; padding: 60px 20px 30px; 
+  background: linear-gradient(135deg, #fefae0 0%, #faf7f2 100%);
+  position: relative; overflow: hidden;
+}
+:host-context(body.dark) header{ background: linear-gradient(135deg, #1f1f1f 0%, #121212 100%); }
+
+header h1{ font-family:'Playfair Display',serif; font-size: 2.6rem; margin-bottom: 10px; letter-spacing: -0.5px; position: relative; }
+header p{ font-size: 1rem; opacity: 0.8; }
+
+section{ padding: 40px 20px; max-width: 1100px; margin: auto; text-align: center; width: 100%; }
+
+.add-review-btn{
+  padding: 14px 28px; border-radius: 50px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff; font-weight: 600; font-size: 1rem;
+  border: none; cursor: pointer; margin-bottom: 40px;
+  box-shadow: 0 10px 20px rgba(212, 163, 115, 0.3); transition: all 0.3s ease;
+}
+.add-review-btn:hover{ transform: translateY(-4px) scale(1.05); }
+
+.review-form{
+  max-width: 500px; margin: 0 auto 50px;
+  background: var(--card); padding: 30px; border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.1); border: 1px solid rgba(0,0,0,0.05);
+}
+
+.review-form input, .review-form textarea, .review-form select{
+  width: 100%; padding: 14px; margin-bottom: 14px;
+  border-radius: 10px; border: 1px solid rgba(0,0,0,0.1);
+  background: var(--bg); color: var(--text); outline: none;
+}
+.review-form button{
+  width: 100%; padding: 14px; border-radius: 10px; border: none; 
+  background: var(--primary-dark); color: white; font-weight: 600; cursor: pointer;
+}
+
+.grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+.card{
+  background: var(--card); padding: 25px; border-radius: 18px;
+  box-shadow: 0 10px 30px var(--shadow); transition: all 0.4s ease;
+  border: 1px solid transparent; text-align: left;
+}
+.card:hover{ transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+.stars{ font-size: 16px; margin-bottom: 10px; color: #f1c40f; }
+.card p{ font-size: 0.9rem; line-height: 1.6; opacity: 0.9; font-style: italic; }
+.card span{ display: block; margin-top: 15px; font-size: 0.85rem; font-weight: 600; color: var(--primary-dark); text-transform: uppercase; }

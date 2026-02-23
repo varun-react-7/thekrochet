@@ -1,0 +1,13 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2>TheKrochet</h2>
+    <p>Admin Panel Login</p>
+
+    <input [(ngModel)]="email" type="email" placeholder="Admin Email">
+    <input [(ngModel)]="password" type="password" placeholder="Password">
+
+    <button (click)="login()">Login</button>
+
+    <div class="note">Authorized access only</div>
+  </div>
+</div>

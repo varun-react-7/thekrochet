@@ -1,0 +1,30 @@
+<div class="overlay" [class.active]="uiService.isSidebarOpen()" (click)="uiService.toggleSidebar()"></div>
+<div class="sidebar" [class.active]="uiService.isSidebarOpen()">
+  <div class="sidebar-header">
+    <div class="user-avatar">{{ getAvatar((authService.user$ | async)?.email || null) }}</div>
+    <div class="user-info">
+        <h4>{{ (authService.user$ | async)?.displayName || 'Customer' }}</h4>
+        <p>{{ (authService.user$ | async)?.email }}</p>
+    </div>
+  </div>
+  <div class="sidebar-body">
+    <div class="sidebar-label">Saved Address</div>
+    <div class="saved-address">{{ orders[0]?.address || 'No address saved.' }}</div>
+    <div class="sidebar-label">My Orders</div>
+    <div id="orderList">
+        @for (order of orders; track order.id) {
+            <div class="order-item">
+                <div class="order-top">
+                    <div class="order-id">Order #{{ order.id }}</div>
+                    <div class="order-price">₹{{ order.total }}</div>
+                </div>
+                <div class="order-date">{{ order.createdAt?.toDate() | date }}</div>
+                <div class="order-status">{{ order.status }}</div>
+            </div>
+        } @empty {
+            <p style="text-align:center;opacity:0.5;margin-top:20px;">No orders yet.</p>
+        }
+    </div>
+  </div>
+  <div class="sidebar-footer"><button class="logout-btn" (click)="logout()">Logout</button></div>
+</div>

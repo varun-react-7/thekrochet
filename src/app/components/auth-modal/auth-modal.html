@@ -1,0 +1,15 @@
+<div id="authModal" class="modal" [class.active]="uiService.isAuthOpen()">
+  <div class="modal-box">
+    <h3>{{ isRegistering ? 'Create Account' : 'Welcome Back' }}</h3>
+    <input [(ngModel)]="email" type="email" placeholder="Email Address">
+    <input [(ngModel)]="password" type="password" placeholder="Password">
+    <button class="btn-primary" style="width:100%;margin-top:10px;" (click)="onSubmit()">
+        {{ isRegistering ? 'Register' : 'Login' }}
+    </button>
+    
+    <p class="auth-switch" (click)="toggleMode()">
+        {{ isRegistering ? 'Have account? Login' : 'New here? Create Account' }}
+    </p>
+    <button class="btn-cancel" style="width:100%;" (click)="uiService.toggleAuth()">Cancel</button>
+  </div>
+</div>

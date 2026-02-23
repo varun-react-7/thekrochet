@@ -1,0 +1,49 @@
+<header>
+  <div class="hero-content">
+    <h3>Handmade Crochet Creations</h3>
+    <p>Crafted with love, warmth & timeless elegance</p>
+  </div>
+</header>
+
+<section>
+  <h2>Welcome to TheKrochet</h2>
+  <div class="grid">
+    <div class="welcome-card" (click)="openCustomOrder()">
+      <h3>✨ Custom Orders</h3>
+      <p>Designed just for you</p>
+    </div>
+    <div class="welcome-card" (click)="scrollToShop()">
+      <h3>🧶 Handmade Wearables</h3>
+      <p>Soft & stylish crochet fashion</p>
+    </div>
+    <div class="welcome-card" (click)="scrollToShop()">
+      <h3>🏡 Home Décor</h3>
+      <p>Warm & elegant handmade pieces</p>
+    </div>
+  </div>
+</section>
+
+<section id="shopSection" style="padding-top: 60px; border-top: 1px solid var(--shadow);">
+  <h2>Latest Collection</h2>
+  
+  <div class="search-box">
+    <input [(ngModel)]="searchTerm" (input)="filterProducts()" placeholder="Search products...">
+  </div>
+
+  <div id="products" class="grid">
+    @for (product of filteredProducts; track product.id) {
+      <div class="product-card">
+        <div class="img-window" (click)="openImg(getProductImages(product))">
+          <div class="img-slider">
+             <img [src]="getFirstImage(product)" alt="{{product.name}}">
+          </div>
+        </div>
+        <div class="p-info">
+            <h3>{{product.name}}</h3>
+            <div class="price">₹{{product.price}}</div>
+            <button (click)="addToCart(product)">Add to Cart</button>
+        </div>
+      </div>
+    }
+  </div>
+</section>

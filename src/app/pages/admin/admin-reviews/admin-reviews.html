@@ -1,0 +1,17 @@
+<div class="reviews-grid">
+  @for (review of reviews; track review.id) {
+    <div class="review-card">
+      <div class="review-header">
+        <span class="reviewer-name">{{review.name || 'Anonymous'}}</span>
+        <span class="review-date">{{review.createdAt?.toDate() | date}}</span>
+      </div>
+      <p class="review-text">"{{review.text}}"</p>
+      <div class="review-footer">
+        <div class="stars">{{getStars(review.rating)}}</div>
+        <button class="btn-delete" (click)="deleteReview(review.id!)">Delete</button>
+      </div>
+    </div>
+  } @empty {
+    <div class="loading-msg">No reviews yet.</div>
+  }
+</div>

@@ -1,0 +1,15 @@
+<nav class="admin-nav">
+  <div class="nav-top">
+    <h2>TheKrochet Admin</h2>
+  </div>
+  <div class="nav-links">
+    <a routerLink="products" routerLinkActive="active">Products</a>
+    <a routerLink="reviews" routerLinkActive="active">Reviews</a>
+    <a routerLink="orders" routerLinkActive="active">Orders</a>
+    <button (click)="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="admin-content container">
+    <router-outlet></router-outlet>
+</div>

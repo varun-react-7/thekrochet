@@ -1,0 +1,23 @@
+<div class="search-box">
+  <input [(ngModel)]="searchTerm" (input)="filterProducts()" placeholder="Search products...">
+</div>
+
+<div class="products-section">
+  <div id="products" class="grid">
+    @for (product of filteredProducts; track product.id) {
+      <div class="card">
+        <div class="img-window" (click)="openImg(getProductImages(product))">
+          <div class="img-slider">
+            <img [src]="getFirstImage(product)" alt="{{product.name}}">
+          </div>
+        </div>
+        <div class="p-info">
+            <h3>{{product.name}}</h3>
+            <div class="price">₹{{product.price}}</div>
+            <p>{{product.description}}</p>
+            <button (click)="addToCart(product)">Add to Cart</button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

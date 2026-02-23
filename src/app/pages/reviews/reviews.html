@@ -1,0 +1,31 @@
+<header>
+  <h1>Customer Reviews</h1>
+  <p>Real words from happy customers 💛</p>
+</header>
+
+<section>
+  <button class="add-review-btn" (click)="toggleForm()">➕ Add Your Review</button>
+
+  @if (showForm) {
+    <div class="review-form">
+        <input [(ngModel)]="newReview.name" placeholder="Your Name">
+        <select [(ngModel)]="newReview.rating">
+            <option [value]="5">⭐⭐⭐⭐⭐ (5 Stars)</option>
+            <option [value]="4">⭐⭐⭐⭐ (4 Stars)</option>
+            <option [value]="3">⭐⭐⭐ (3 Stars)</option>
+        </select>
+        <textarea [(ngModel)]="newReview.text" rows="4" placeholder="Write your review here..."></textarea>
+        <button (click)="submitReview()">Submit Review</button>
+    </div>
+  }
+
+  <div class="grid">
+    @for (review of reviews; track review.id) {
+        <div class="card">
+            <div class="stars">{{ getStars(review.rating) }}</div>
+            <p>"{{review.text}}"</p>
+            <span>— {{review.name}}</span>
+        </div>
+    }
+  </div>
+</section>
